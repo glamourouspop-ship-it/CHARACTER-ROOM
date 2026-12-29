@@ -1,0 +1,2890 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>CREATURE ROOM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-round: 'Zen Maru Gothic', 'M PLUS Rounded 1c', ui-rounded, 'Hiragino Maru Gothic ProN', system-ui, sans-serif;
+      --floor-y-pct: 77%;
+      --wall-bg: #fff9ef;
+      --wall-dot: rgba(242, 198, 160, 0.28);
+      --wall-stripe: rgba(255, 228, 196, 0.22);
+      --baseboard: #f5e2cf;
+      --baseboard-line: #e4c9b0;
+      --floor-bg: #f6e7d8;
+      --floor-grad-end: #ead5c1;
+      --floor-line: rgba(196, 158, 128, 0.30);
+      --ui-surface: rgba(255, 253, 249, 0.88);
+      --ui-surface-solid: #fffcf7;
+      --ui-border: rgba(235, 206, 182, 0.92);
+      --ui-shadow: 0 8px 24px rgba(120, 82, 62, 0.14), 0 2px 6px rgba(120, 82, 62, 0.08);
+      --text-main: #61473c;
+      --text-sub: #8f7061;
+      --accent-peach: #ff9f8e;
+      --accent-mint: #89d8c4;
+      --accent-butter: #ffd97d;
+      --shadow-char: rgba(120, 82, 62, 0.22);
+      --affection-track: rgba(240, 72, 114, 0.14);
+      --affection-border: rgba(240, 72, 114, 0.24);
+    }
+
+    /* Pastel Room Themes */
+    [data-theme="mint"] {
+      --wall-bg: #f1fbf7;
+      --wall-dot: rgba(137, 216, 196, 0.28);
+      --wall-stripe: rgba(190, 238, 225, 0.22);
+      --baseboard: #d7efe6;
+      --baseboard-line: #bfe0d4;
+      --floor-bg: #e7f3ee;
+      --floor-grad-end: #d5e8df;
+      --floor-line: rgba(128, 171, 155, 0.32);
+      --ui-border: rgba(182, 224, 210, 0.9);
+      --shadow-char: rgba(65, 110, 96, 0.20);
+    }
+
+    [data-theme="lavender"] {
+      --wall-bg: #f6f2ff;
+      --wall-dot: rgba(194, 176, 242, 0.30);
+      --wall-stripe: rgba(220, 209, 250, 0.24);
+      --baseboard: #e2daf5;
+      --baseboard-line: #cfc3eb;
+      --floor-bg: #ece6fa;
+      --floor-grad-end: #ddd4f3;
+      --floor-line: rgba(145, 130, 186, 0.30);
+      --ui-border: rgba(206, 194, 238, 0.9);
+      --shadow-char: rgba(84, 70, 122, 0.22);
+    }
+
+    [data-theme="peach"] {
+      --wall-bg: #fff3f4;
+      --wall-dot: rgba(255, 179, 198, 0.30);
+      --wall-stripe: rgba(255, 214, 224, 0.24);
+      --baseboard: #f6dbe0;
+      --baseboard-line: #e9c5cc;
+      --floor-bg: #f9e6e9;
+      --floor-grad-end: #f1d4da;
+      --floor-line: rgba(198, 146, 158, 0.32);
+      --ui-border: rgba(242, 200, 210, 0.9);
+      --shadow-char: rgba(132, 78, 92, 0.20);
+    }
+
+    /* Dark Room Themes */
+    [data-theme="night"] {
+      --wall-bg: #1e2438;
+      --wall-dot: rgba(154, 176, 255, 0.16);
+      --wall-stripe: rgba(255, 255, 255, 0.03);
+      --baseboard: #2d344e;
+      --baseboard-line: #141826;
+      --floor-bg: #262c44;
+      --floor-grad-end: #191d2e;
+      --floor-line: rgba(10, 12, 24, 0.45);
+      --shadow-char: rgba(0, 0, 0, 0.48);
+    }
+
+    [data-theme="midnight"] {
+      --wall-bg: #251d36;
+      --wall-dot: rgba(210, 172, 255, 0.15);
+      --wall-stripe: rgba(255, 220, 255, 0.03);
+      --baseboard: #35294c;
+      --baseboard-line: #191226;
+      --floor-bg: #2e2342;
+      --floor-grad-end: #1d152b;
+      --floor-line: rgba(12, 8, 22, 0.48);
+      --shadow-char: rgba(0, 0, 0, 0.50);
+    }
+
+    [data-theme="mocha"] {
+      --wall-bg: #2e2420;
+      --wall-dot: rgba(235, 198, 168, 0.14);
+      --wall-stripe: rgba(255, 232, 214, 0.03);
+      --baseboard: #42342d;
+      --baseboard-line: #1e1714;
+      --floor-bg: #382c26;
+      --floor-grad-end: #241c18;
+      --floor-line: rgba(18, 12, 10, 0.46);
+      --shadow-char: rgba(0, 0, 0, 0.48);
+    }
+
+    [data-theme="neon"] {
+      --wall-bg: #171a2b;
+      --wall-dot: rgba(255, 126, 182, 0.20);
+      --wall-stripe: rgba(98, 230, 255, 0.06);
+      --baseboard: #232842;
+      --baseboard-line: #0f1220;
+      --floor-bg: #1e2238;
+      --floor-grad-end: #121524;
+      --floor-line: rgba(108, 232, 255, 0.20);
+      --shadow-char: rgba(0, 0, 0, 0.55);
+    }
+
+    /* Dark Mode UI Tokens */
+    body.dark-mode {
+      --ui-surface: rgba(30, 32, 46, 0.88);
+      --ui-surface-solid: #212333;
+      --ui-border: rgba(126, 134, 174, 0.42);
+      --ui-shadow: 0 8px 26px rgba(0, 0, 0, 0.42), 0 2px 6px rgba(0, 0, 0, 0.28);
+      --text-main: #f4f1ff;
+      --text-sub: #b9bdd8;
+      --affection-track: rgba(255, 255, 255, 0.14);
+      --affection-border: rgba(240, 72, 114, 0.40);
+    }
+
+    body.dark-mode .modal-header {
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+    }
+
+    body.dark-mode .setting-section,
+    body.dark-mode .pose-card,
+    body.dark-mode .modal-close,
+    body.dark-mode .swatch-btn {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+    }
+
+    body.dark-mode .note-box {
+      background: rgba(255, 217, 125, 0.12);
+      border-color: rgba(255, 217, 125, 0.28);
+      color: #f6dfaa;
+    }
+
+    body.dark-mode .pill-btn:hover,
+    body.dark-mode .dock-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    body.dark-mode .pill-btn.sound-on,
+    body.dark-mode .toggle-btn.on {
+      background: rgba(137, 216, 196, 0.22);
+      color: #c7f7e9;
+    }
+
+    body.dark-mode .toggle-btn {
+      background: rgba(255, 255, 255, 0.10);
+      color: var(--text-sub);
+    }
+
+    body.dark-mode input[type="range"] {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    body.dark-mode .swatch-btn.active {
+      border-color: #ffd97d;
+    }
+
+    body.dark-mode #mood-bubble,
+    body.dark-mode #hint-toast {
+      background: rgba(30, 32, 46, 0.92);
+      color: var(--text-main);
+    }
+
+    body.dark-mode .pose-card.has-custom {
+      background: rgba(137, 216, 196, 0.12);
+    }
+
+    body.dark-mode .mini-btn {
+      background: rgba(255, 255, 255, 0.10);
+      color: var(--text-main);
+    }
+
+    body.dark-mode .mini-btn.upload {
+      background: linear-gradient(135deg, rgba(255, 180, 162, 0.30), rgba(255, 210, 168, 0.24));
+      border-color: rgba(255, 180, 162, 0.48);
+    }
+
+    body.dark-mode .danger-btn {
+      background: rgba(255, 130, 145, 0.14);
+      border-color: rgba(255, 130, 145, 0.40);
+      color: #ffc2ca;
+    }
+
+    #room-stage.is-dark-room .room-sunlight {
+      background: radial-gradient(ellipse at center, rgba(164, 184, 255, 0.14) 0%, rgba(164, 184, 255, 0) 70%);
+    }
+
+    #room-stage.is-dark-room .room-baseboard {
+      border-top-color: rgba(255, 255, 255, 0.12);
+    }
+
+    #room-stage.is-dark-room .deco-window rect:nth-child(2) {
+      fill: #141933;
+    }
+
+    #room-stage.is-dark-room .deco-window ellipse {
+      opacity: 0.20;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: var(--font-round);
+      color: var(--text-main);
+      background-color: var(--wall-bg);
+    }
+
+    button, input, select {
+      font-family: var(--font-round);
+      color: inherit;
+    }
+
+    #room-stage {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      touch-action: none;
+      background-color: var(--wall-bg);
+      background-image:
+        radial-gradient(var(--wall-dot) 3px, transparent 3.5px),
+        repeating-linear-gradient(
+          90deg,
+          transparent 0px,
+          transparent 48px,
+          var(--wall-stripe) 48px,
+          var(--wall-stripe) 72px
+        );
+      background-size: 36px 36px, 100% 100%;
+      transition: background-color 0.45s ease;
+    }
+
+    .room-sunlight {
+      position: absolute;
+      top: -12%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120vw;
+      height: 68vh;
+      background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0) 70%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .room-floor-wrap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      top: var(--floor-y-pct);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .room-baseboard {
+      position: absolute;
+      top: -18px;
+      left: 0;
+      right: 0;
+      height: 18px;
+      background: var(--baseboard);
+      border-top: 3px solid #ffffff;
+      border-bottom: 3px solid var(--baseboard-line);
+      transition: background 0.45s ease, border-color 0.45s ease;
+    }
+
+    .room-floor {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, var(--floor-bg) 0%, var(--floor-grad-end) 100%);
+      background-image:
+        linear-gradient(180deg, var(--floor-bg) 0%, var(--floor-grad-end) 100%),
+        repeating-linear-gradient(
+          90deg,
+          transparent 0px,
+          transparent 110px,
+          var(--floor-line) 110px,
+          var(--floor-line) 112px
+        );
+      background-blend-mode: normal, multiply;
+      transition: background 0.45s ease;
+    }
+
+    .dust-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+      overflow: hidden;
+    }
+
+    .dust-mote {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.78);
+      box-shadow: 0 0 8px rgba(255, 245, 220, 0.9);
+      animation: floatMote var(--dur, 12s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes floatMote {
+      0%, 100% { transform: translate(0, 0) scale(0.9); opacity: 0.35; }
+      50% { transform: translate(18px, -26px) scale(1.18); opacity: 0.85; }
+    }
+
+    .room-deco {
+      position: absolute;
+      pointer-events: none;
+      z-index: 3;
+      opacity: 0.95;
+      filter: drop-shadow(0 6px 8px rgba(120, 88, 68, 0.08));
+    }
+
+    .deco-window {
+      top: 11%;
+      right: 7%;
+      width: clamp(92px, 16vw, 150px);
+    }
+
+    /* Frameless digital clock positioned directly below CREATURE ROOM title */
+    .wall-clock {
+      position: fixed;
+      top: calc(max(12px, env(safe-area-inset-top)) + 60px);
+      left: max(18px, env(safe-area-inset-left));
+      z-index: 25;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 2px 4px;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      transition: color 0.45s ease;
+    }
+
+    .wall-clock-time {
+      font-size: clamp(24px, 4.8vw, 34px);
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      line-height: 1.05;
+      color: var(--text-main);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .wall-clock-colon {
+      display: inline-block;
+      animation: clockBlink 1.4s ease-in-out infinite;
+    }
+
+    @keyframes clockBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+
+    .wall-clock-date {
+      margin-top: 2px;
+      font-size: clamp(10.5px, 1.8vw, 12px);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--text-sub);
+      line-height: 1;
+    }
+
+    #room-stage.is-dark-room .wall-clock-time,
+    body.dark-mode .wall-clock-time {
+      color: #f4f1ff;
+    }
+
+    #room-stage.is-dark-room .wall-clock-date,
+    body.dark-mode .wall-clock-date {
+      color: #b9bdd8;
+    }
+
+    /* Rounded #f04872 Affection Task Bar with liquid wave cap */
+    .affection-bar-wrap {
+      margin-top: 9px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .affection-heart-svg {
+      width: 14px;
+      height: 13px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 1px 2px rgba(240, 72, 114, 0.28));
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .affection-bar-wrap.pulse .affection-heart-svg {
+      transform: scale(1.42);
+    }
+
+    .affection-track {
+      position: relative;
+      width: clamp(92px, 22vw, 134px);
+      height: 9px;
+      border-radius: 9999px;
+      background: var(--affection-track);
+      border: 1.5px solid var(--affection-border);
+      overflow: hidden;
+      box-shadow: inset 0 1px 2px rgba(120, 40, 62, 0.10);
+      transition: background 0.35s ease, border-color 0.35s ease;
+    }
+
+    .affection-fill {
+      position: relative;
+      height: 100%;
+      width: 0%;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #ff7396 0%, #f04872 55%, #d6365e 100%);
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 0 8px rgba(240, 72, 114, 0.35);
+      overflow: visible;
+    }
+
+    .affection-fill::before {
+      content: '';
+      position: absolute;
+      top: 1px;
+      left: 3px;
+      right: 3px;
+      height: 3px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.42);
+      pointer-events: none;
+    }
+
+    .affection-wave-cap {
+      position: absolute;
+      right: -5px;
+      top: -6px;
+      width: 10px;
+      height: 22px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      animation: liquidWaveY 1.75s linear infinite;
+    }
+
+    .affection-fill.has-fill .affection-wave-cap {
+      opacity: 1;
+    }
+
+    @keyframes liquidWaveY {
+      0%   { transform: translateY(0); }
+      100% { transform: translateY(-10px); }
+    }
+
+    .deco-plant {
+      bottom: calc(100% - var(--floor-y-pct) + 4px);
+      left: clamp(12px, 4vw, 48px);
+      width: clamp(58px, 10vw, 86px);
+    }
+
+    .deco-cushion {
+      bottom: calc(100% - var(--floor-y-pct) - 18px);
+      right: clamp(18px, 6vw, 72px);
+      width: clamp(78px, 14vw, 120px);
+    }
+
+    .deco-blocks {
+      bottom: calc(100% - var(--floor-y-pct) - 26px);
+      left: clamp(68px, 12vw, 132px);
+      width: clamp(46px, 8vw, 70px);
+    }
+
+    /* Character Layers */
+    #character-shadow {
+      position: absolute;
+      left: 50%;
+      top: 77%;
+      width: 140px;
+      height: 28px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, var(--shadow-char) 0%, rgba(120, 82, 62, 0) 72%);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 5;
+      opacity: 1;
+      will-change: transform, opacity;
+    }
+
+    #character-anchor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 180px;
+      height: 180px;
+      margin-left: -90px;
+      margin-top: -172px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 1;
+      visibility: visible;
+      z-index: 10;
+      will-change: transform;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    #character-anchor:active {
+      cursor: grabbing;
+    }
+
+    #character-squish {
+      transform-origin: 50% 92%;
+      will-change: transform;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      width: 180px;
+      height: 180px;
+      flex-shrink: 0;
+    }
+
+    #character-flip {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      transform-origin: 50% 50%;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+      will-change: transform;
+    }
+
+    #character-sprite-box {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      position: relative;
+      pointer-events: none;
+    }
+
+    #character-img, #character-svg-wrap {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      object-position: bottom center;
+      display: block;
+      filter: drop-shadow(0 6px 10px rgba(100, 68, 52, 0.14));
+    }
+
+    #character-svg-wrap {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    #character-svg-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    #mood-bubble {
+      position: absolute;
+      left: 0;
+      top: 0;
+      z-index: 12;
+      pointer-events: none;
+      transform: translate(-50%, -100%);
+      background: rgba(255, 255, 255, 0.94);
+      border: 2.5px solid var(--ui-border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-main);
+      box-shadow: 0 4px 12px rgba(120, 82, 62, 0.12);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      white-space: nowrap;
+      will-change: transform, opacity;
+    }
+
+    #mood-bubble.show {
+      opacity: 1;
+    }
+
+    #particle-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 14;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      pointer-events: none;
+      font-family: var(--font-round);
+      font-size: 19px;
+      font-weight: 900;
+      line-height: 1;
+      will-change: transform, opacity;
+      transform: translate(-50%, -50%);
+    }
+
+    .top-bar {
+      position: fixed;
+      top: max(12px, env(safe-area-inset-top));
+      left: max(12px, env(safe-area-inset-left));
+      right: max(12px, env(safe-area-inset-right));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      z-index: 30;
+      pointer-events: none;
+    }
+
+    .brand-pill {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--ui-surface);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 2.5px solid var(--ui-border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      box-shadow: var(--ui-shadow);
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-peach), var(--accent-butter));
+      box-shadow: 0 0 0 3px rgba(255, 180, 160, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: var(--text-main);
+      line-height: 1;
+    }
+
+    .top-actions {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      appearance: none;
+      border: 2.5px solid var(--ui-border);
+      background: var(--ui-surface);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: var(--ui-shadow);
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .pill-btn:hover {
+      transform: translateY(-2px);
+      background: #ffffff;
+    }
+
+    .pill-btn:active {
+      transform: scale(0.94);
+    }
+
+    .pill-btn.sound-on {
+      background: #eefbf6;
+      border-color: var(--accent-mint);
+    }
+
+    .pill-btn.icon-only {
+      width: 42px;
+      height: 42px;
+      padding: 0;
+    }
+
+    .bottom-dock {
+      position: fixed;
+      bottom: max(14px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 6px;
+      background: var(--ui-surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 2.5px solid var(--ui-border);
+      border-radius: 999px;
+      box-shadow: var(--ui-shadow);
+      width: fit-content;
+      max-width: calc(100vw - 16px);
+      box-sizing: border-box;
+    }
+
+    .dock-btn {
+      appearance: none;
+      border: 2px solid transparent;
+      background: transparent;
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease;
+    }
+
+    .dock-btn:hover {
+      background: rgba(255, 255, 255, 0.85);
+      transform: translateY(-1px);
+    }
+
+    .dock-btn:active {
+      transform: scale(0.92);
+    }
+
+    .dock-btn.primary {
+      background: linear-gradient(135deg, #ffb4a2, #ffd2a8);
+      color: #5b3c31;
+      border-color: rgba(255, 255, 255, 0.7);
+      box-shadow: 0 4px 10px rgba(255, 159, 142, 0.35);
+    }
+
+    .dock-divider {
+      width: 2px;
+      height: 22px;
+      border-radius: 2px;
+      background: var(--ui-border);
+      flex-shrink: 0;
+    }
+
+    #hint-toast {
+      position: fixed;
+      top: 142px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 28;
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px solid var(--ui-border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-sub);
+      box-shadow: 0 6px 16px rgba(120, 82, 62, 0.1);
+      pointer-events: none;
+      opacity: 1;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+      white-space: nowrap;
+      max-width: calc(100vw - 24px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    #hint-toast.hidden {
+      opacity: 0;
+      transform: translate(-50%, -8px);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(60, 44, 38, 0.34);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop {
+        align-items: center;
+      }
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 560px;
+      max-height: 86vh;
+      background: var(--ui-surface-solid);
+      border: 3px solid var(--ui-border);
+      border-radius: 28px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.24);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: translateY(20px) scale(0.97);
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .modal-backdrop.open .modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px 12px;
+      border-bottom: 2px dashed var(--ui-border);
+      background: linear-gradient(180deg, #fffdf9, #fff7ef);
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 900;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-close {
+      appearance: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid var(--ui-border);
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-body {
+      padding: 16px 20px 22px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .note-box {
+      background: #fff6e8;
+      border: 2px solid #f7dfb8;
+      border-radius: 16px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #7c5c43;
+      font-weight: 700;
+    }
+
+    .pose-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 480px) {
+      .pose-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .pose-card {
+      background: #ffffff;
+      border: 2.5px solid var(--ui-border);
+      border-radius: 18px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      text-align: center;
+    }
+
+    .pose-card.has-custom {
+      border-color: var(--accent-mint);
+      background: #f8fffc;
+    }
+
+    .pose-preview {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 13px;
+      background-image:
+        linear-gradient(45deg, #f3ece6 25%, transparent 25%),
+        linear-gradient(-45deg, #f3ece6 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #f3ece6 75%),
+        linear-gradient(-45deg, transparent 75%, #f3ece6 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+      background-color: #ffffff;
+      border: 2px dashed rgba(215, 192, 174, 0.7);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      overflow: hidden;
+      padding: 6px;
+      position: relative;
+    }
+
+    .pose-preview img, .pose-preview svg {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      object-position: bottom center;
+    }
+
+    .pose-badge {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid var(--ui-border);
+      color: #7c5b4f;
+    }
+
+    .pose-card.has-custom .pose-badge {
+      background: #dff8ee;
+      border-color: var(--accent-mint);
+      color: #2f7d69;
+    }
+
+    .pose-name {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .pose-actions {
+      display: flex;
+      gap: 4px;
+      width: 100%;
+    }
+
+    .mini-btn {
+      flex: 1;
+      appearance: none;
+      border: 2px solid var(--ui-border);
+      background: #fff8f1;
+      border-radius: 999px;
+      padding: 5px 6px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      color: var(--text-main);
+    }
+
+    .mini-btn.upload {
+      background: linear-gradient(135deg, #ffe5d9, #ffd6c4);
+      border-color: #f6baa2;
+    }
+
+    .mini-btn.clear {
+      flex: 0 0 auto;
+      padding: 5px 8px;
+      background: #fff1f2;
+      border-color: #f5c2c7;
+      color: #b54d5b;
+    }
+
+    .setting-section {
+      background: #ffffff;
+      border: 2px solid var(--ui-border);
+      border-radius: 20px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .setting-section-title {
+      font-size: 13.5px;
+      font-weight: 900;
+      color: var(--text-main);
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .control-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .control-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-main);
+      min-width: 96px;
+    }
+
+    .slider-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 150px;
+    }
+
+    input[type="range"] {
+      flex: 1;
+      -webkit-appearance: none;
+      appearance: none;
+      height: 10px;
+      border-radius: 999px;
+      background: #f2e5d9;
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-peach), #ffbfa8);
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(120, 82, 62, 0.25);
+      cursor: pointer;
+    }
+
+    .val-pill {
+      font-size: 12px;
+      font-weight: 800;
+      min-width: 44px;
+      text-align: right;
+      color: var(--text-sub);
+    }
+
+    .theme-swatches {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .swatch-btn {
+      appearance: none;
+      border: 2.5px solid var(--ui-border);
+      background: #ffffff;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .swatch-btn.active {
+      border-color: var(--text-main);
+      box-shadow: 0 3px 10px rgba(97, 71, 60, 0.14);
+    }
+
+    .swatch-circle {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(120, 100, 90, 0.25);
+    }
+
+    .toggle-btn {
+      appearance: none;
+      border: 2px solid var(--ui-border);
+      background: #f5ebe1;
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      color: var(--text-sub);
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .toggle-btn.on {
+      background: #dff8ee;
+      border-color: var(--accent-mint);
+      color: #2b7562;
+    }
+
+    .danger-btn {
+      appearance: none;
+      width: 100%;
+      border: 2px solid #f5c2c7;
+      background: #fff2f3;
+      color: #a94452;
+      border-radius: 16px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    #app-toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translate(-50%, 16px);
+      z-index: 60;
+      background: #5b4338;
+      color: #fffdf9;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 8px 24px rgba(61, 41, 33, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+
+    #app-toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @media (max-width: 480px) {
+      .brand-title { font-size: 12.5px; }
+      .bottom-dock { gap: 3px; padding: 5px 6px; }
+      .dock-btn { padding: 6px 8px; font-size: 11px; gap: 3px; }
+      .dock-divider { height: 18px; }
+      .pill-btn { padding: 7px 11px; font-size: 12px; }
+    }
+
+    @media (max-width: 360px) {
+      .dock-btn { padding: 6px 6px; font-size: 10px; gap: 2px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="room-stage" data-theme="cream" aria-label="CREATURE ROOM お部屋ステージ">
+    <div class="room-sunlight"></div>
+    <div class="dust-layer" id="dust-layer"></div>
+
+    <!-- Frameless Digital Clock + Slim Liquid-Wave Affection Bar -->
+    <div class="wall-clock" id="wall-clock" aria-label="現在時刻">
+      <div class="wall-clock-time" id="wall-clock-time">00<span class="wall-clock-colon">:</span>00</div>
+      <div class="wall-clock-date" id="wall-clock-date">01/01 MON</div>
+      <div class="affection-bar-wrap" id="affection-wrap" aria-label="なかよしゲージ">
+        <svg class="affection-heart-svg" viewBox="0 0 24 22" aria-hidden="true">
+          <path d="M12 20.5C11.3 20.5 2 14.6 2 7.7C2 4.3 4.6 1.8 7.8 1.8C9.8 1.8 11.3 2.8 12 4.1C12.7 2.8 14.2 1.8 16.2 1.8C19.4 1.8 22 4.3 22 7.7C22 14.6 12.7 20.5 12 20.5Z" fill="#f04872"/>
+        </svg>
+        <div class="affection-track">
+          <div class="affection-fill" id="affection-fill">
+            <svg class="affection-wave-cap" viewBox="0 0 10 22" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 0 L4.5 0 Q8.5 2.5 4.5 5 Q0.5 7.5 4.5 10 Q8.5 12.5 4.5 15 Q0.5 17.5 4.5 20 Q6.5 21 4.5 22 L0 22 Z" fill="#f04872"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Wall Window -->
+    <svg class="room-deco deco-window" viewBox="0 0 140 120" fill="none" aria-hidden="true">
+      <rect x="10" y="10" width="120" height="100" rx="22" fill="#fffdf9" stroke="#ead6c5" stroke-width="6"/>
+      <rect x="19" y="19" width="102" height="82" rx="14" fill="#d9f0ff"/>
+      <circle cx="96" cy="40" r="14" fill="#fff0b8"/>
+      <ellipse cx="46" cy="60" rx="20" ry="10" fill="#ffffff" opacity="0.9"/>
+      <ellipse cx="62" cy="64" rx="16" ry="8" fill="#ffffff" opacity="0.9"/>
+      <line x1="70" y1="16" x2="70" y2="104" stroke="#fffdf9" stroke-width="6"/>
+      <line x1="16" y1="60" x2="124" y2="60" stroke="#fffdf9" stroke-width="6"/>
+      <rect x="4" y="104" width="132" height="12" rx="6" fill="#f3e0cd"/>
+    </svg>
+
+    <svg class="room-deco deco-plant" viewBox="0 0 90 110" fill="none" aria-hidden="true">
+      <ellipse cx="45" cy="96" rx="26" ry="6" fill="rgba(120,82,62,0.12)"/>
+      <path d="M45 64 C44 40 30 30 18 32 C22 48 34 58 45 64Z" fill="#9cdbc4"/>
+      <path d="M45 64 C46 38 60 28 73 30 C69 48 56 58 45 64Z" fill="#82ccb2"/>
+      <path d="M45 62 C40 34 42 16 45 10 C50 18 51 36 45 62Z" fill="#aae5cf"/>
+      <rect x="26" y="62" width="38" height="32" rx="10" fill="#f7c8b8" stroke="#ffffff" stroke-width="3"/>
+      <rect x="22" y="56" width="46" height="11" rx="5.5" fill="#ffd9cc" stroke="#ffffff" stroke-width="2.5"/>
+    </svg>
+
+    <svg class="room-deco deco-blocks" viewBox="0 0 74 62" fill="none" aria-hidden="true">
+      <ellipse cx="37" cy="56" rx="30" ry="5" fill="rgba(120,82,62,0.12)"/>
+      <rect x="6" y="28" width="28" height="26" rx="7" fill="#ffd97d" stroke="#ffffff" stroke-width="2.5"/>
+      <rect x="38" y="28" width="28" height="26" rx="7" fill="#c2b0f2" stroke="#ffffff" stroke-width="2.5"/>
+      <rect x="22" y="6" width="28" height="25" rx="7" fill="#ffb3c6" stroke="#ffffff" stroke-width="2.5"/>
+    </svg>
+
+    <svg class="room-deco deco-cushion" viewBox="0 0 130 68" fill="none" aria-hidden="true">
+      <ellipse cx="65" cy="58" rx="54" ry="8" fill="rgba(120,82,62,0.12)"/>
+      <path d="M16 44 C16 20 34 12 65 12 C96 12 114 20 114 44 C114 55 96 58 65 58 C34 58 16 55 16 44Z" fill="#ffe0e8" stroke="#ffffff" stroke-width="3"/>
+      <path d="M36 36 C48 28 82 28 94 36" stroke="#f7b9c9" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="65" cy="34" r="5" fill="#ffcfdc"/>
+    </svg>
+
+    <div class="room-floor-wrap">
+      <div class="room-baseboard"></div>
+      <div class="room-floor"></div>
+    </div>
+
+    <div id="character-shadow"></div>
+    <div id="mood-bubble"></div>
+
+    <!-- Immediate Default SVG Avatar -->
+    <div id="character-anchor" role="button" aria-label="うちの子をなでる・動かす">
+      <div id="character-squish">
+        <div id="character-flip">
+          <div id="character-sprite-box">
+            <img id="character-img" alt="うちの子" style="display:none;" draggable="false" />
+            <div id="character-svg-wrap">
+              <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="mBody_init" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#ffffff"/>
+                    <stop offset="78%" stop-color="#fff4ec"/>
+                    <stop offset="100%" stop-color="#fae4d8"/>
+                  </linearGradient>
+                </defs>
+                <g>
+                  <ellipse cx="76" cy="178" rx="13" ry="8" fill="#ffe3e0" stroke="#7c5b4f" stroke-width="4"/>
+                  <ellipse cx="124" cy="178" rx="13" ry="8" fill="#ffe3e0" stroke="#7c5b4f" stroke-width="4"/>
+                  <ellipse cx="64" cy="72" rx="15" ry="22" transform="rotate(-14 64 72)" fill="#ffe3e0" stroke="#7c5b4f" stroke-width="4.5"/>
+                  <ellipse cx="136" cy="72" rx="15" ry="22" transform="rotate(14 136 72)" fill="#ffe3e0" stroke="#7c5b4f" stroke-width="4.5"/>
+                  <path d="M44 130 C44 82 68 64 100 64 C132 64 156 82 156 130 C156 168 134 180 100 180 C66 180 44 168 44 130Z" fill="url(#mBody_init)" stroke="#7c5b4f" stroke-width="5" stroke-linejoin="round"/>
+                  <ellipse cx="68" cy="130" rx="11" ry="6.5" fill="#ffc2cb" opacity="0.82"/>
+                  <ellipse cx="132" cy="130" rx="11" ry="6.5" fill="#ffc2cb" opacity="0.82"/>
+                  <circle cx="80" cy="118" r="5.5" fill="#7c5b4f"/>
+                  <circle cx="120" cy="118" r="5.5" fill="#7c5b4f"/>
+                  <circle cx="82" cy="116" r="2" fill="#ffffff"/>
+                  <circle cx="122" cy="116" r="2" fill="#ffffff"/>
+                  <path d="M92 126 Q100 133 108 126" stroke="#7c5b4f" stroke-width="4" stroke-linecap="round" fill="none"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="particle-layer"></div>
+  </div>
+
+  <header class="top-bar">
+    <div class="brand-pill">
+      <span class="brand-dot"></span>
+      <span class="brand-title">CREATURE ROOM</span>
+    </div>
+    <div class="top-actions">
+      <button id="btn-sound-toggle" class="pill-btn" type="button" title="音のON/OFF">
+        <span id="sound-icon">🔇</span>
+        <span id="sound-label">音 OFF</span>
+      </button>
+      <button id="btn-open-settings" class="pill-btn icon-only" type="button" aria-label="せってい">⚙️</button>
+    </div>
+  </header>
+
+  <div id="hint-toast">タップでぷにっ・往復こすりでなでなで・ダブルタップでころん・ピンチ/ホイールで大きさ調整</div>
+
+  <nav class="bottom-dock" aria-label="アクション">
+    <button id="btn-open-upload" class="dock-btn primary" type="button">
+      <span>🎨</span><span>うちの子</span>
+    </button>
+    <div class="dock-divider"></div>
+    <button id="btn-act-roll" class="dock-btn" type="button">
+      <span>🌀</span><span>ころん</span>
+    </button>
+    <button id="btn-act-sleep" class="dock-btn" type="button">
+      <span>💤</span><span>おやすみ</span>
+    </button>
+    <button id="btn-act-squish" class="dock-btn" type="button">
+      <span>🐾</span><span>ぷにっ</span>
+    </button>
+  </nav>
+
+  <!-- Upload Modal -->
+  <div id="modal-upload" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="upload-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="upload-title" class="modal-title">🎨 うちの子のイラスト登録</h2>
+        <button class="modal-close" data-close="modal-upload" type="button" aria-label="とじる">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="note-box">
+          自分で描いたキャラクターの画像を登録できます✨<br />
+          <strong>背景透過のPNG画像</strong>がおすすめです。未登録のポーズは「なでなで」→「ぷにっ」→「通常・待機」の順で代用します。<br />
+          登録した画像はこのブラウザ内に自動で保存されます。
+        </div>
+        <div id="pose-grid" class="pose-grid"></div>
+        <button id="btn-reset-character" class="danger-btn" type="button">🔄 デフォルトのキャラクターに戻す</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="modal-settings" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="settings-title" class="modal-title">⚙️ おへや・おとのせってい</h2>
+        <button class="modal-close" data-close="modal-settings" type="button" aria-label="とじる">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="setting-section">
+          <h3 class="setting-section-title">📏 うちの子の大きさ</h3>
+          <div class="control-row">
+            <span class="control-label">サイズ倍率</span>
+            <div class="slider-wrap">
+              <input id="slider-scale" type="range" min="0.45" max="2.2" step="0.05" value="1" />
+              <span id="val-scale" class="val-pill">1.00×</span>
+            </div>
+          </div>
+          <div style="font-size:11.5px; color:var(--text-sub); font-weight:700;">
+            ※ スマホは2本指のピンチ操作、PCはマウスホイールでも変更できます。
+          </div>
+        </div>
+
+        <div class="setting-section">
+          <h3 class="setting-section-title">🎵 BGM・効果音</h3>
+          <div class="control-row">
+            <span class="control-label">BGM</span>
+            <button id="toggle-bgm" class="toggle-btn on" type="button">ON</button>
+            <div class="slider-wrap">
+              <input id="slider-bgm" type="range" min="0" max="1" step="0.02" value="0.42" />
+              <span id="val-bgm" class="val-pill">42%</span>
+            </div>
+          </div>
+          <div class="control-row">
+            <span class="control-label">効果音</span>
+            <button id="toggle-sfx" class="toggle-btn on" type="button">ON</button>
+            <div class="slider-wrap">
+              <input id="slider-sfx" type="range" min="0" max="1" step="0.02" value="0.65" />
+              <span id="val-sfx" class="val-pill">65%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="setting-section">
+          <h3 class="setting-section-title">🏠 おへやのいろ・表示</h3>
+          <div class="control-row">
+            <span class="control-label">ダークモード</span>
+            <button id="toggle-dark" class="toggle-btn" type="button">OFF</button>
+          </div>
+          <div class="theme-swatches">
+            <button class="swatch-btn active" data-theme-pick="cream" type="button"><span class="swatch-circle" style="background:#fff4e2;"></span>クリーム</button>
+            <button class="swatch-btn" data-theme-pick="mint" type="button"><span class="swatch-circle" style="background:#d9f5eb;"></span>ミント</button>
+            <button class="swatch-btn" data-theme-pick="lavender" type="button"><span class="swatch-circle" style="background:#eae2fc;"></span>ラベンダー</button>
+            <button class="swatch-btn" data-theme-pick="peach" type="button"><span class="swatch-circle" style="background:#ffe0e7;"></span>ピーチ</button>
+            <button class="swatch-btn" data-theme-pick="night" type="button"><span class="swatch-circle" style="background:#1e2438;"></span>よる</button>
+            <button class="swatch-btn" data-theme-pick="midnight" type="button"><span class="swatch-circle" style="background:#251d36;"></span>ミッドナイト</button>
+            <button class="swatch-btn" data-theme-pick="mocha" type="button"><span class="swatch-circle" style="background:#2e2420;"></span>カフェモカ</button>
+            <button class="swatch-btn" data-theme-pick="neon" type="button"><span class="swatch-circle" style="background:linear-gradient(135deg,#171a2b,#ff7eb6);"></span>ネオン</button>
+          </div>
+          <div class="control-row" style="margin-top:4px;">
+            <span class="control-label">ふきだし表示</span>
+            <button id="toggle-mood" class="toggle-btn on" type="button">ON</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="app-toast" role="status" aria-live="polite"></div>
+  <input id="hidden-file-input" type="file" accept="image/png,image/webp,image/gif,image/jpeg" style="display:none;" />
+
+  <script>
+    (() => {
+      'use strict';
+
+      const POSES = [
+        { key: 'idle',   label: '通常・待機',       emoji: '😊' },
+        { key: 'walk',   label: '歩く',             emoji: '🐾' },
+        { key: 'sleep',  label: '寝る',             emoji: '💤' },
+        { key: 'roll',   label: 'ころん・ゴロゴロ', emoji: '🌀' },
+        { key: 'squish', label: 'ぷにっ',           emoji: '🐾' },
+        { key: 'pet',    label: 'なでなで',         emoji: '🥰' }
+      ];
+
+      const DARK_ROOMS = new Set(['night', 'midnight', 'mocha', 'neon']);
+
+      function safeNum(val, fallback) {
+        return Number.isFinite(val) ? val : fallback;
+      }
+
+      function buildDefaultSVG(pose) {
+        const bodyBase = `
+          <defs>
+            <linearGradient id="mBody_${pose}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="78%" stop-color="#fff4ec"/>
+              <stop offset="100%" stop-color="#fae4d8"/>
+            </linearGradient>
+          </defs>
+        `;
+
+        if (pose === 'sleep') {
+          return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">${bodyBase}
+            <g>
+              <ellipse cx="64" cy="134" rx="18" ry="12" transform="rotate(-18 64 134)" fill="#ffe3e0" stroke="#7c5b4f" stroke-width="4"/>
+              <ellipse cx="136" cy="134" rx="18" ry="12" transform="rotate(18 136 134)" fill="#ffe3e0" stroke="#7c5b4f" stroke-width="4"/>
+              <path d="M36 154 C36 118 64 102 100 102 C136 102 164 118 164 154 C164 176 138 184 100 184 C62 184 36 176 36 154Z" fill="url(#mBody_${pose})" stroke="#7c5b4f" stroke-width="5" stroke-linejoin="round"/>
+              <ellipse cx="64" cy="152" rx="10" ry="6" fill="#ffc2cb" opacity="0.78"/>
+              <ellipse cx="136" cy="152" rx="10" ry="6" fill="#ffc2cb" opacity="0.78"/>
+              <path d="M72 144 Q80 150 88 144" stroke="#7c5b4f" stroke-width="4" stroke-linecap="round" fill="none"/>
+              <path d="M112 144 Q120 150 128 144" stroke="#7c5b4f" stroke-width="4" stroke-linecap="round" fill="none"/>
+              <circle cx="100" cy="156" r="4" fill="#ff9f8e"/>
+            </g>
+          </svg>`;
+        }
+
+        if (pose === 'roll') {
+          return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">${bodyBase}
+            <g transform="translate(100 126)">
+              <circle cx="-40" cy="-36" r="13" fill="#ffe3e0" stroke="#7c5b4f" stroke-width="4.5"/>
+              <circle cx="40" cy="-36" r="13" fill="#ffe3e0" stroke="#7c5b4f" stroke-width="4.5"/>
+              <circle cx="0" cy="0" r="56" fill="url(#mBody_${pose})" stroke="#7c5b4f" stroke-width="5"/>
+              <ellipse cx="-28" cy="6" rx="9.5" ry="5.5" fill="#ffc2cb" opacity="0.8"/>
+              <ellipse cx="28" cy="6" rx="9.5" ry="5.5" fill="#ffc2cb" opacity="0.8"/>
+              <path d="M-24 -4 Q-16 -13 -9 -4" stroke="#7c5b4f" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+              <path d="M9 -4 Q16 -13 24 -4" stroke="#7c5b4f" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+              <path d="M-9 10 Q0 19 9 10" stroke="#7c5b4f" stroke-width="4" stroke-linecap="round" fill="none"/>
+            </g>
+          </svg>`;
+        }
+
+        if (pose === 'squish') {
+          return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">${bodyBase}
+            <g>
+              <ellipse cx="56" cy="112" rx="16" ry="12" transform="rotate(-24 56 112)" fill="#ffe3e0" stroke="#7c5b4f" stroke-width="4.5"/>
+              <ellipse cx="144" cy="112" rx="16" ry="12" transform="rotate(24 144 112)" fill="#ffe3e0" stroke="#7c5b4f" stroke-width="4.5"/>
+              <path d="M26 144 C26 106 58 92 100 92 C142 92 174 106 174 144 C174 176 144 184 100 184 C56 184 26 176 26 144Z" fill="url(#mBody_${pose})" stroke="#7c5b4f" stroke-width="5" stroke-linejoin="round"/>
+              <ellipse cx="58" cy="146" rx="12" ry="7" fill="#ffb3c6" opacity="0.9"/>
+              <ellipse cx="142" cy="146" rx="12" ry="7" fill="#ffb3c6" opacity="0.9"/>
+              <path d="M70 132 L82 138 L70 144" stroke="#7c5b4f" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M130 132 L118 138 L130 144" stroke="#7c5b4f" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M90 148 Q100 160 110 148" stroke="#7c5b4f" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+            </g>
+          </svg>`;
+        }
+
+        if (pose === 'pet') {
+          return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">${bodyBase}
+            <g>
+              <ellipse cx="76" cy="178" rx="13" ry="8" fill="#ffe3e0" stroke="#7c5b4f" stroke-width="4"/>
+              <ellipse cx="124" cy="178" rx="13" ry="8" fill="#ffe3e0" stroke="#7c5b4f" stroke-width="4"/>
+              <ellipse cx="62" cy="78" rx="15" ry="20" transform="rotate(-28 62 78)" fill="#ffe3e0" stroke="#7c5b4f" stroke-width="4.5"/>
+              <ellipse cx="138" cy="78" rx="15" ry="20" transform="rotate(28 138 78)" fill="#ffe3e0" stroke="#7c5b4f" stroke-width="4.5"/>
+              <path d="M42 132 C42 86 68 68 100 68 C132 68 158 86 158 132 C158 168 134 180 100 180 C66 180 42 168 42 132Z" fill="url(#mBody_${pose})" stroke="#7c5b4f" stroke-width="5" stroke-linejoin="round"/>
+              <ellipse cx="66" cy="134" rx="13" ry="7.5" fill="#ffb3c6" opacity="0.92"/>
+              <ellipse cx="134" cy="134" rx="13" ry="7.5" fill="#ffb3c6" opacity="0.92"/>
+              <path d="M72 122 Q80 112 88 122" stroke="#7c5b4f" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+              <path d="M112 122 Q120 112 128 122" stroke="#7c5b4f" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+              <path d="M90 130 Q100 141 110 130" stroke="#7c5b4f" stroke-width="4" stroke-linecap="round" fill="none"/>
+            </g>
+          </svg>`;
+        }
+
+        if (pose === 'walk') {
+          return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">${bodyBase}
+            <g>
+              <ellipse cx="76" cy="176" rx="13" ry="9" fill="#ffe3e0" stroke="#7c5b4f" stroke-width="4"/>
+              <ellipse cx="126" cy="172" rx="13" ry="9" fill="#ffe3e0" stroke="#7c5b4f" stroke-width="4"/>
+              <ellipse cx="64" cy="70" rx="15" ry="22" transform="rotate(-16 64 70)" fill="#ffe3e0" stroke="#7c5b4f" stroke-width="4.5"/>
+              <ellipse cx="136" cy="72" rx="15" ry="22" transform="rotate(14 136 72)" fill="#ffe3e0" stroke="#7c5b4f" stroke-width="4.5"/>
+              <path d="M44 128 C44 82 68 62 100 62 C132 62 156 82 156 128 C156 164 134 176 100 176 C66 176 44 164 44 128Z" fill="url(#mBody_${pose})" stroke="#7c5b4f" stroke-width="5" stroke-linejoin="round"/>
+              <ellipse cx="70" cy="128" rx="10" ry="6" fill="#ffc2cb" opacity="0.8"/>
+              <ellipse cx="138" cy="128" rx="10" ry="6" fill="#ffc2cb" opacity="0.8"/>
+              <circle cx="84" cy="116" r="5.5" fill="#7c5b4f"/>
+              <circle cx="124" cy="116" r="5.5" fill="#7c5b4f"/>
+              <circle cx="86" cy="114" r="2" fill="#ffffff"/>
+              <circle cx="126" cy="114" r="2" fill="#ffffff"/>
+              <path d="M98 124 Q104 130 110 124" stroke="#7c5b4f" stroke-width="4" stroke-linecap="round" fill="none"/>
+            </g>
+          </svg>`;
+        }
+
+        return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">${bodyBase}
+          <g>
+            <ellipse cx="76" cy="178" rx="13" ry="8" fill="#ffe3e0" stroke="#7c5b4f" stroke-width="4"/>
+            <ellipse cx="124" cy="178" rx="13" ry="8" fill="#ffe3e0" stroke="#7c5b4f" stroke-width="4"/>
+            <ellipse cx="64" cy="72" rx="15" ry="22" transform="rotate(-14 64 72)" fill="#ffe3e0" stroke="#7c5b4f" stroke-width="4.5"/>
+            <ellipse cx="136" cy="72" rx="15" ry="22" transform="rotate(14 136 72)" fill="#ffe3e0" stroke="#7c5b4f" stroke-width="4.5"/>
+            <path d="M44 130 C44 82 68 64 100 64 C132 64 156 82 156 130 C156 168 134 180 100 180 C66 180 44 168 44 130Z" fill="url(#mBody_${pose})" stroke="#7c5b4f" stroke-width="5" stroke-linejoin="round"/>
+            <ellipse cx="68" cy="130" rx="11" ry="6.5" fill="#ffc2cb" opacity="0.82"/>
+            <ellipse cx="132" cy="130" rx="11" ry="6.5" fill="#ffc2cb" opacity="0.82"/>
+            <circle cx="80" cy="118" r="5.5" fill="#7c5b4f"/>
+            <circle cx="120" cy="118" r="5.5" fill="#7c5b4f"/>
+            <circle cx="82" cy="116" r="2" fill="#ffffff"/>
+            <circle cx="122" cy="116" r="2" fill="#ffffff"/>
+            <path d="M92 126 Q100 133 108 126" stroke="#7c5b4f" stroke-width="4" stroke-linecap="round" fill="none"/>
+          </g>
+        </svg>`;
+      }
+
+      const SETTINGS_KEY = 'creature_room_settings_v2';
+      const DB_NAME = 'creature_room_db';
+      const STORE_NAME = 'sprites';
+
+      const defaultSettings = {
+        scale: 1.0,
+        bgmOn: true,
+        sfxOn: true,
+        bgmVol: 0.42,
+        sfxVol: 0.65,
+        theme: 'cream',
+        darkMode: false,
+        showMood: true
+      };
+
+      let settings = { ...defaultSettings };
+      let customSprites = { idle: null, walk: null, sleep: null, roll: null, squish: null, pet: null };
+
+      function loadSettings() {
+        try {
+          const raw = localStorage.getItem(SETTINGS_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            settings = { ...defaultSettings, ...parsed };
+            settings.scale = Math.max(0.45, Math.min(2.2, safeNum(Number(settings.scale), 1.0)));
+            settings.bgmVol = Math.max(0, Math.min(1, safeNum(Number(settings.bgmVol), 0.42)));
+            settings.sfxVol = Math.max(0, Math.min(1, safeNum(Number(settings.sfxVol), 0.65)));
+          }
+        } catch (e) {}
+      }
+
+      function saveSettings() {
+        try {
+          localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+        } catch (e) {}
+      }
+
+      function openDB() {
+        return new Promise((resolve, reject) => {
+          try {
+            if (!('indexedDB' in window) || !window.indexedDB) {
+              return reject(new Error('No IndexedDB'));
+            }
+            const req = indexedDB.open(DB_NAME, 1);
+            req.onupgradeneeded = () => {
+              const db = req.result;
+              if (!db.objectStoreNames.contains(STORE_NAME)) db.createObjectStore(STORE_NAME);
+            };
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => reject(req.error || new Error('IndexedDB open error'));
+          } catch (err) {
+            reject(err);
+          }
+        });
+      }
+
+      async function saveSpriteToDB(poseKey, dataUrl) {
+        try {
+          const db = await openDB();
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE_NAME, 'readwrite');
+            const store = tx.objectStore(STORE_NAME);
+            if (dataUrl) store.put(dataUrl, poseKey);
+            else store.delete(poseKey);
+            tx.oncomplete = resolve;
+            tx.onerror = () => reject(tx.error);
+          });
+        } catch (e) {}
+      }
+
+      async function loadAllSpritesFromDB() {
+        try {
+          const db = await openDB();
+          await new Promise((resolve) => {
+            const tx = db.transaction(STORE_NAME, 'readonly');
+            const store = tx.objectStore(STORE_NAME);
+            let done = 0;
+            POSES.forEach((p) => {
+              try {
+                const req = store.get(p.key);
+                req.onsuccess = () => {
+                  if (typeof req.result === 'string' && req.result.length > 0) {
+                    customSprites[p.key] = req.result;
+                  }
+                  if (++done === POSES.length) resolve();
+                };
+                req.onerror = () => {
+                  if (++done === POSES.length) resolve();
+                };
+              } catch (err) {
+                if (++done === POSES.length) resolve();
+              }
+            });
+          });
+        } catch (e) {}
+      }
+
+      // City Pop Web Audio Engine with Lookahead Scheduler
+      const audio = {
+        ctx: null,
+        masterBgm: null,
+        masterSfx: null,
+        compressor: null,
+        unlocked: false,
+        bgmTimer: null,
+        nextNoteTime: 0,
+        stepDuration: 0.265,
+        scheduleAheadTime: 0.12,
+        lookaheadMs: 25,
+        step: 0,
+        noiseBuffer: null,
+        chords: [
+          [185.00, 220.00, 277.18, 329.63, 415.30], // F#m7(9)
+          [246.94, 311.13, 392.00, 440.00, 523.25], // B7(b9,13)
+          [164.81, 207.65, 246.94, 311.13, 369.99], // EM7(9)
+          [277.18, 349.23, 415.30, 493.88, 622.25], // C#7(9)
+          [277.18, 349.23, 440.00, 493.88],         // C#aug7
+          [277.18, 349.23, 415.30, 493.88]          // C#7
+        ],
+        chordSchedule: [
+          ...Array(8).fill(0), ...Array(8).fill(1), ...Array(8).fill(2), ...Array(8).fill(3),
+          ...Array(8).fill(0), ...Array(8).fill(1), ...Array(8).fill(2),
+          ...Array(4).fill(4), ...Array(4).fill(5)
+        ],
+        melody: [
+          554.37, 0, 659.25, 0, 830.61, 0, 739.99, 0,
+          659.25, 0, 622.25, 0, 523.25, 0, 493.88, 0,
+          493.88, 0, 622.25, 0, 739.99, 0, 659.25, 0,
+          622.25, 0, 554.37, 0, 493.88, 0, 554.37, 0,
+          659.25, 0, 739.99, 0, 830.61, 0, 987.77, 0,
+          830.61, 0, 783.99, 0, 659.25, 0, 622.25, 0,
+          659.25, 0, 739.99, 0, 830.61, 0, 659.25, 0,
+          698.46, 0, 880.00, 0, 830.61, 0, 698.46, 0
+        ],
+        bass: [
+          92.50,  0, 0, 0, 110.00, 0, 0, 0,
+          123.47, 0, 0, 0, 110.00, 0, 0, 0,
+          82.41,  0, 0, 0, 98.00,  0, 0, 0,
+          138.59, 0, 0, 0, 123.47, 0, 0, 0,
+          92.50,  0, 0, 0, 110.00, 0, 0, 0,
+          123.47, 0, 0, 0, 110.00, 0, 0, 0,
+          82.41,  0, 0, 0, 98.00,  0, 0, 0,
+          138.59, 0, 0, 0, 138.59, 0, 0, 0
+        ],
+
+        ensure() {
+          try {
+            if (!this.ctx) {
+              const AC = window.AudioContext || window.webkitAudioContext;
+              if (!AC) return false;
+              this.ctx = new AC();
+              this.compressor = this.ctx.createDynamicsCompressor();
+              this.compressor.threshold.setValueAtTime(-12, this.ctx.currentTime);
+              this.compressor.knee.setValueAtTime(24, this.ctx.currentTime);
+              this.compressor.ratio.setValueAtTime(3.5, this.ctx.currentTime);
+              this.compressor.attack.setValueAtTime(0.01, this.ctx.currentTime);
+              this.compressor.release.setValueAtTime(0.22, this.ctx.currentTime);
+              this.compressor.connect(this.ctx.destination);
+
+              this.masterBgm = this.ctx.createGain();
+              this.masterSfx = this.ctx.createGain();
+              this.masterBgm.connect(this.compressor);
+              this.masterSfx.connect(this.compressor);
+
+              const bufSize = Math.floor(this.ctx.sampleRate * 0.08);
+              const buf = this.ctx.createBuffer(1, bufSize, this.ctx.sampleRate);
+              const data = buf.getChannelData(0);
+              for (let i = 0; i < bufSize; i++) data[i] = Math.random() * 2 - 1;
+              this.noiseBuffer = buf;
+
+              this.applyVolumes();
+            }
+            if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+            this.unlocked = true;
+            this.syncBgmLoop();
+            updateSoundPill();
+            return true;
+          } catch (e) {
+            return false;
+          }
+        },
+
+        playHiHat(time, accent = false) {
+          if (!this.noiseBuffer || !this.ctx) return;
+          const src = this.ctx.createBufferSource();
+          src.buffer = this.noiseBuffer;
+          const hp = this.ctx.createBiquadFilter();
+          hp.type = 'highpass';
+          hp.frequency.setValueAtTime(7200, time);
+          const g = this.ctx.createGain();
+          g.gain.setValueAtTime(0.0001, time);
+          g.gain.linearRampToValueAtTime(accent ? 0.115 : 0.068, time + 0.006);
+          g.gain.exponentialRampToValueAtTime(0.0001, time + (accent ? 0.068 : 0.045));
+          src.connect(hp);
+          hp.connect(g);
+          g.connect(this.masterBgm);
+          src.onended = () => { src.disconnect(); hp.disconnect(); g.disconnect(); };
+          src.start(time);
+          src.stop(time + 0.08);
+        },
+
+        playKick(time) {
+          if (!this.ctx) return;
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(125, time);
+          osc.frequency.exponentialRampToValueAtTime(42, time + 0.11);
+          g.gain.setValueAtTime(0.0001, time);
+          g.gain.linearRampToValueAtTime(0.32, time + 0.006);
+          g.gain.exponentialRampToValueAtTime(0.0001, time + 0.22);
+          osc.connect(g);
+          g.connect(this.masterBgm);
+          osc.onended = () => { osc.disconnect(); g.disconnect(); };
+          osc.start(time);
+          osc.stop(time + 0.25);
+        },
+
+        playSnare(time) {
+          if (!this.ctx || !this.noiseBuffer) return;
+          const src = this.ctx.createBufferSource();
+          src.buffer = this.noiseBuffer;
+          const bp = this.ctx.createBiquadFilter();
+          bp.type = 'bandpass';
+          bp.frequency.setValueAtTime(1800, time);
+          bp.Q.setValueAtTime(0.9, time);
+          const ng = this.ctx.createGain();
+          ng.gain.setValueAtTime(0.0001, time);
+          ng.gain.linearRampToValueAtTime(0.11, time + 0.006);
+          ng.gain.exponentialRampToValueAtTime(0.0001, time + 0.11);
+          src.connect(bp);
+          bp.connect(ng);
+          ng.connect(this.masterBgm);
+          src.onended = () => { src.disconnect(); bp.disconnect(); ng.disconnect(); };
+          src.start(time);
+          src.stop(time + 0.13);
+
+          const osc = this.ctx.createOscillator();
+          const og = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(195, time);
+          osc.frequency.exponentialRampToValueAtTime(115, time + 0.06);
+          og.gain.setValueAtTime(0.0001, time);
+          og.gain.linearRampToValueAtTime(0.10, time + 0.006);
+          og.gain.exponentialRampToValueAtTime(0.0001, time + 0.085);
+          osc.connect(og);
+          og.connect(this.masterBgm);
+          osc.onended = () => { osc.disconnect(); og.disconnect(); };
+          osc.start(time);
+          osc.stop(time + 0.10);
+        },
+
+        applyVolumes() {
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime;
+          this.masterBgm.gain.setTargetAtTime(settings.bgmOn ? settings.bgmVol * 1.15 : 0, now, 0.06);
+          this.masterSfx.gain.setTargetAtTime(settings.sfxOn ? settings.sfxVol * 0.65 : 0, now, 0.04);
+        },
+
+        syncBgmLoop() {
+          if (!this.unlocked) return;
+          if (settings.bgmOn && !this.bgmTimer) {
+            if (this.ctx) this.nextNoteTime = this.ctx.currentTime + 0.05;
+            this.bgmTimer = setInterval(() => this.scheduler(), this.lookaheadMs);
+          } else if (!settings.bgmOn && this.bgmTimer) {
+            clearInterval(this.bgmTimer);
+            this.bgmTimer = null;
+          }
+        },
+
+        scheduler() {
+          if (!this.ctx || this.ctx.state !== 'running' || !settings.bgmOn) return;
+          if (this.nextNoteTime < this.ctx.currentTime - 0.1) {
+            this.nextNoteTime = this.ctx.currentTime + 0.05;
+          }
+          while (this.nextNoteTime < this.ctx.currentTime + this.scheduleAheadTime) {
+            this.playBgmStep(this.nextNoteTime);
+            this.nextNoteTime += this.stepDuration;
+          }
+        },
+
+        playBgmStep(time) {
+          const i = this.step % this.melody.length;
+          const barStep = i % 8;
+          const chordIdx = this.chordSchedule[i] ?? 0;
+          const chord = this.chords[chordIdx];
+          const freq = this.melody[i];
+          const bFreq = this.bass[i];
+
+          this.playHiHat(time, barStep % 2 === 1);
+          if (barStep === 0 || barStep === 5) this.playKick(time);
+          if (barStep === 2 || barStep === 6) this.playSnare(time);
+
+          if (barStep === 0 || i === 60) {
+            const dur = i >= 56 ? 0.95 : 1.9;
+            chord.forEach((n) => {
+              const osc = this.ctx.createOscillator();
+              const lp = this.ctx.createBiquadFilter();
+              const g = this.ctx.createGain();
+              osc.type = 'triangle';
+              osc.frequency.setValueAtTime(n, time);
+              lp.type = 'lowpass';
+              lp.frequency.setValueAtTime(920, time);
+              lp.frequency.exponentialRampToValueAtTime(420, time + dur);
+              g.gain.setValueAtTime(0.0001, time);
+              g.gain.linearRampToValueAtTime(0.055, time + 0.05);
+              g.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+              osc.connect(lp);
+              lp.connect(g);
+              g.connect(this.masterBgm);
+              osc.onended = () => { osc.disconnect(); lp.disconnect(); g.disconnect(); };
+              osc.start(time);
+              osc.stop(time + dur + 0.08);
+            });
+          }
+
+          if (freq > 0 && barStep % 2 === 0) {
+            const osc = this.ctx.createOscillator();
+            const lp = this.ctx.createBiquadFilter();
+            const g = this.ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq * 0.5, time);
+            lp.type = 'lowpass';
+            lp.frequency.setValueAtTime(1100, time);
+            g.gain.setValueAtTime(0.0001, time);
+            g.gain.linearRampToValueAtTime(0.16, time + 0.045);
+            g.gain.exponentialRampToValueAtTime(0.0001, time + 1.15);
+            osc.connect(lp);
+            lp.connect(g);
+            g.connect(this.masterBgm);
+            osc.onended = () => { osc.disconnect(); lp.disconnect(); g.disconnect(); };
+            osc.start(time);
+            osc.stop(time + 1.2);
+          }
+
+          if (bFreq > 0) {
+            const osc = this.ctx.createOscillator();
+            const g = this.ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(bFreq, time);
+            g.gain.setValueAtTime(0.0001, time);
+            g.gain.linearRampToValueAtTime(0.18, time + 0.035);
+            g.gain.exponentialRampToValueAtTime(0.0001, time + 1.35);
+            osc.connect(g);
+            g.connect(this.masterBgm);
+            osc.onended = () => { osc.disconnect(); g.disconnect(); };
+            osc.start(time);
+            osc.stop(time + 1.4);
+          }
+          this.step++;
+        },
+
+        playSquish() {
+          if (!this.ensure() || !settings.sfxOn) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.exponentialRampToValueAtTime(520, now + 0.075);
+          osc.frequency.exponentialRampToValueAtTime(340, now + 0.16);
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.linearRampToValueAtTime(0.32, now + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 0.19);
+          osc.connect(g);
+          g.connect(this.masterSfx);
+          osc.onended = () => { osc.disconnect(); g.disconnect(); };
+          osc.start(now);
+          osc.stop(now + 0.2);
+        },
+
+        playLandSound() {
+          if (!this.ensure() || !settings.sfxOn) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(160, now);
+          osc.frequency.exponentialRampToValueAtTime(68, now + 0.11);
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.linearRampToValueAtTime(0.28, now + 0.012);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
+          osc.connect(g);
+          g.connect(this.masterSfx);
+          osc.onended = () => { osc.disconnect(); g.disconnect(); };
+          osc.start(now);
+          osc.stop(now + 0.18);
+        },
+
+        playRoll() {
+          if (!this.ensure() || !settings.sfxOn) return;
+          const now = this.ctx.currentTime;
+          [320, 410, 520, 440].forEach((f, idx) => {
+            const osc = this.ctx.createOscillator();
+            const g = this.ctx.createGain();
+            const t = now + idx * 0.07;
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(f, t);
+            osc.frequency.exponentialRampToValueAtTime(f * 1.18, t + 0.06);
+            g.gain.setValueAtTime(0.0001, t);
+            g.gain.linearRampToValueAtTime(0.22, t + 0.015);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + 0.11);
+            osc.connect(g);
+            g.connect(this.masterSfx);
+            osc.onended = () => { osc.disconnect(); g.disconnect(); };
+            osc.start(t);
+            osc.stop(t + 0.13);
+          });
+        },
+
+        playSleep() {
+          if (!this.ensure() || !settings.sfxOn) return;
+          const now = this.ctx.currentTime;
+          [523.25, 392.00].forEach((f, idx) => {
+            const osc = this.ctx.createOscillator();
+            const g = this.ctx.createGain();
+            const t = now + idx * 0.16;
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(f, t);
+            g.gain.setValueAtTime(0.0001, t);
+            g.gain.linearRampToValueAtTime(0.16, t + 0.03);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + 0.48);
+            osc.connect(g);
+            g.connect(this.masterSfx);
+            osc.onended = () => { osc.disconnect(); g.disconnect(); };
+            osc.start(t);
+            osc.stop(t + 0.5);
+          });
+        },
+
+        playAffectionMax() {
+          if (!this.ensure() || !settings.sfxOn) return;
+          const now = this.ctx.currentTime;
+          [523.25, 659.25, 783.99, 1046.50].forEach((f, idx) => {
+            const osc = this.ctx.createOscillator();
+            const g = this.ctx.createGain();
+            const t = now + idx * 0.085;
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(f, t);
+            g.gain.setValueAtTime(0.0001, t);
+            g.gain.linearRampToValueAtTime(0.20, t + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + 0.42);
+            osc.connect(g);
+            g.connect(this.masterSfx);
+            osc.onended = () => { osc.disconnect(); g.disconnect(); };
+            osc.start(t);
+            osc.stop(t + 0.45);
+          });
+        }
+      };
+
+      const stage = document.getElementById('room-stage');
+      const charAnchor = document.getElementById('character-anchor');
+      const charSquish = document.getElementById('character-squish');
+      const charFlip = document.getElementById('character-flip');
+      const charImg = document.getElementById('character-img');
+      const charSvgWrap = document.getElementById('character-svg-wrap');
+      const charShadow = document.getElementById('character-shadow');
+      const moodBubble = document.getElementById('mood-bubble');
+      const particleLayer = document.getElementById('particle-layer');
+      const hintToast = document.getElementById('hint-toast');
+      const affectionWrap = document.getElementById('affection-wrap');
+      const affectionFill = document.getElementById('affection-fill');
+
+      let currentDisplayedPose = null;
+      let currentDisplayedSrc = null;
+
+      function resolvePoseAsset(pose) {
+        if (customSprites[pose]) return { type: 'img', src: customSprites[pose] };
+        if (pose === 'pet' && customSprites.squish) return { type: 'img', src: customSprites.squish };
+        if (pose !== 'idle' && customSprites.idle) return { type: 'img', src: customSprites.idle };
+        return { type: 'svg', pose };
+      }
+
+      charImg.onerror = () => {
+        charImg.style.display = 'none';
+        charImg.removeAttribute('src');
+        charSvgWrap.innerHTML = buildDefaultSVG(currentDisplayedPose || 'idle');
+        charSvgWrap.style.display = 'flex';
+        currentDisplayedSrc = null;
+      };
+
+      function renderCharacterPose(pose) {
+        const asset = resolvePoseAsset(pose);
+        if (asset.type === 'img') {
+          if (currentDisplayedSrc !== asset.src) {
+            charImg.src = asset.src;
+            currentDisplayedSrc = asset.src;
+          }
+          charImg.style.display = 'block';
+          charSvgWrap.style.display = 'none';
+        } else {
+          if (currentDisplayedPose !== pose || currentDisplayedSrc !== null) {
+            charSvgWrap.innerHTML = buildDefaultSVG(pose);
+            currentDisplayedSrc = null;
+          }
+          charImg.style.display = 'none';
+          charSvgWrap.style.display = 'flex';
+        }
+        currentDisplayedPose = pose;
+      }
+
+      // Affection Bar State (0 -> 100%, user-action-only, ~30 actions to loop)
+      let affection = 0;
+      let affectionResetting = false;
+      let affectionPulseTimer = null;
+
+      function addAffection(amount) {
+        if (affectionResetting) return;
+        affection = Math.min(100, affection + safeNum(amount, 0));
+        affectionFill.style.width = `${affection}%`;
+        affectionFill.classList.toggle('has-fill', affection > 0.5);
+
+        affectionWrap.classList.add('pulse');
+        clearTimeout(affectionPulseTimer);
+        affectionPulseTimer = setTimeout(() => affectionWrap.classList.remove('pulse'), 280);
+
+        if (affection >= 100) {
+          affectionResetting = true;
+          audio.playAffectionMax();
+          const barRect = affectionWrap.getBoundingClientRect();
+          for (let i = 0; i < 6; i++) {
+            spawnParticle(
+              barRect.left + barRect.width * (0.25 + Math.random() * 0.7),
+              barRect.top + 4,
+              'round-heart',
+              '#f04872'
+            );
+          }
+          for (let i = 0; i < 5; i++) {
+            spawnParticle(char.x + (Math.random() - 0.5) * 90, char.y - 115 * settings.scale, 'round-heart', '#f04872');
+          }
+          setTimeout(() => {
+            affection = 0;
+            affectionFill.style.width = '0%';
+            affectionFill.classList.remove('has-fill');
+            affectionResetting = false;
+          }, 580);
+        }
+      }
+
+      function getFloorY() {
+        const h = safeNum(window.innerHeight, 640);
+        return h * 0.77;
+      }
+
+      function clampX(x) {
+        const w = Math.max(240, safeNum(window.innerWidth, 360));
+        const margin = Math.min(90, 44 * safeNum(settings.scale, 1));
+        return Math.max(margin, Math.min(w - margin, safeNum(x, w * 0.5)));
+      }
+
+      function clampY(y) {
+        const h = Math.max(320, safeNum(window.innerHeight, 640));
+        return Math.max(84, Math.min(h - 24, safeNum(y, getFloorY())));
+      }
+
+      const char = {
+        x: Math.max(120, safeNum(window.innerWidth, 360) * 0.5),
+        y: getFloorY(),
+        vx: 0,
+        vy: 0,
+        facing: 1,
+        state: 'idle',
+        stateTimer: 2.8,
+        animTime: 0,
+        squishX: 1,
+        squishY: 1,
+        squishVX: 0,
+        squishVY: 0,
+        rollAngle: 0,
+        rollDir: 1,
+        isDragging: false,
+        isPetting: false,
+        petParticleTimer: 0,
+        moodText: '',
+        moodTimer: 0
+      };
+
+      function showMood(text, dur = 1.8) {
+        if (!settings.showMood) return;
+        char.moodText = text;
+        char.moodTimer = dur;
+        moodBubble.textContent = text;
+        moodBubble.classList.add('show');
+      }
+
+      function createRoundHeartSVG(color) {
+        return `<svg viewBox="0 0 24 22" width="20" height="18" style="display:block;filter:drop-shadow(0 2px 4px rgba(240,72,114,0.25));" aria-hidden="true"><path d="M12 20.5C11.3 20.5 2 14.6 2 7.7C2 4.3 4.6 1.8 7.8 1.8C9.8 1.8 11.3 2.8 12 4.1C12.7 2.8 14.2 1.8 16.2 1.8C19.4 1.8 22 4.3 22 7.7C22 14.6 12.7 20.5 12 20.5Z" fill="${color}"/></svg>`;
+      }
+
+      function spawnParticle(x, y, kind, color = '#ff9f8e') {
+        const el = document.createElement('div');
+        el.className = 'particle';
+        if (kind === 'round-heart') {
+          el.innerHTML = createRoundHeartSVG(color);
+        } else {
+          el.textContent = kind;
+          el.style.color = color;
+        }
+        el.style.left = `${safeNum(x, char.x)}px`;
+        el.style.top = `${safeNum(y, char.y - 80)}px`;
+        particleLayer.appendChild(el);
+
+        const vx = (Math.random() - 0.5) * 42;
+        const vy = -(36 + Math.random() * 32);
+        const start = performance.now();
+        const life = 920;
+
+        function tick(now) {
+          const t = (now - start) / life;
+          if (t >= 1) {
+            el.remove();
+            return;
+          }
+          const px = x + vx * t;
+          const py = y + vy * t + 26 * t * t;
+          el.style.transform = `translate(-50%, -50%) translate(${px - x}px, ${py - y}px) scale(${1 - t * 0.22})`;
+          el.style.opacity = `${1 - t}`;
+          requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      }
+
+      function addSquishImpulse(dx = 0.28, dy = -0.26) {
+        char.squishVX += dx * 12;
+        char.squishVY += dy * 12;
+      }
+
+      function triggerSquish(fromUser = true) {
+        addSquishImpulse(0.32, -0.34);
+        audio.playSquish();
+        if (fromUser) addAffection(3.35);
+        if (char.state === 'sleep') {
+          char.state = 'idle';
+          char.stateTimer = 3.2;
+          showMood('んっ…ふぁぁ', 1.6);
+        } else {
+          char.state = 'squish';
+          char.stateTimer = 0.45;
+          showMood('ぷにっ！', 1.0);
+        }
+        spawnParticle(char.x + (Math.random() - 0.5) * 40, char.y - 110 * settings.scale, 'round-heart', '#f04872');
+      }
+
+      function triggerRoll(fromUser = false) {
+        char.state = 'roll';
+        char.stateTimer = 2.6;
+        char.rollDir = Math.random() < 0.5 ? -1 : 1;
+        char.facing = char.rollDir;
+        char.rollAngle = 0;
+        char.y = getFloorY();
+        char.vy = 0;
+        audio.playRoll();
+        if (fromUser) addAffection(3.35);
+        showMood('ころーん！', 1.4);
+      }
+
+      function triggerSleep(fromUser = false) {
+        if (char.state === 'sleep') {
+          char.state = 'idle';
+          char.stateTimer = 3.0;
+          addSquishImpulse(0.18, -0.18);
+          if (fromUser) addAffection(3.35);
+          showMood('おはよう〜', 1.4);
+        } else {
+          char.state = 'sleep';
+          char.stateTimer = 14 + Math.random() * 8;
+          char.vx = 0;
+          audio.playSleep();
+          showMood('すやすや…', 2.0);
+        }
+      }
+
+      function chooseNextAutonomousState() {
+        const r = Math.random();
+        if (r < 0.46) {
+          char.state = 'walk';
+          char.stateTimer = 2.8 + Math.random() * 2.8;
+          char.facing = Math.random() < 0.5 ? -1 : 1;
+          char.vx = char.facing * (48 + Math.random() * 34);
+          spawnParticle(char.x + (Math.random() - 0.5) * 20, char.y - 115 * settings.scale, '♪', '#82ccb2');
+        } else if (r < 0.72) {
+          char.state = 'idle';
+          char.stateTimer = 2.2 + Math.random() * 2.6;
+          char.vx = 0;
+        } else if (r < 0.88) {
+          triggerRoll(false);
+        } else {
+          triggerSleep(false);
+        }
+      }
+
+      // Pointer & Gesture State (balanced petting sensitivity + smooth drag)
+      const activePointers = new Map();
+      let dragStartX = 0, dragStartY = 0;
+      let lastPtrX = 0, lastPtrY = 0, lastPtrTime = 0;
+      let lastDirX = 0;
+      let reversals = 0;
+      let dragMoved = false;
+      let lastTapTime = 0;
+      let pinchStartDist = 0, pinchStartScale = 1;
+
+      function hideHintSoon() {
+        if (hintToast && !hintToast.classList.contains('hidden')) {
+          hintToast.classList.add('hidden');
+        }
+      }
+
+      stage.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('.top-bar, .bottom-dock, .modal-backdrop')) return;
+        audio.ensure();
+        hideHintSoon();
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        if (activePointers.size === 2) {
+          const pts = [...activePointers.values()];
+          pinchStartDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+          pinchStartScale = settings.scale;
+          char.isDragging = false;
+          return;
+        }
+
+        const onChar = Boolean(e.target.closest('#character-anchor'));
+        if (onChar) {
+          char.isDragging = true;
+          char.isPetting = false;
+          dragStartX = e.clientX;
+          dragStartY = e.clientY;
+          lastPtrX = e.clientX;
+          lastPtrY = e.clientY;
+          lastPtrTime = performance.now();
+          lastDirX = 0;
+          reversals = 0;
+          dragMoved = false;
+          char.vx = 0;
+          addSquishImpulse(0.14, -0.16);
+          try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+        }
+      });
+
+      stage.addEventListener('pointermove', (e) => {
+        if (!activePointers.has(e.pointerId)) return;
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        if (activePointers.size === 2) {
+          const pts = [...activePointers.values()];
+          const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+          if (pinchStartDist > 10) {
+            const nextScale = Math.max(0.45, Math.min(2.2, pinchStartScale * (dist / pinchStartDist)));
+            settings.scale = Math.round(nextScale * 100) / 100;
+            syncSettingsUI();
+          }
+          return;
+        }
+
+        if (!char.isDragging) return;
+        const now = performance.now();
+        const dt = Math.max(1, now - lastPtrTime);
+        const dx = e.clientX - lastPtrX;
+        const dy = e.clientY - lastPtrY;
+        const speed = Math.hypot(dx, dy) / dt;
+        const totalDist = Math.hypot(e.clientX - dragStartX, e.clientY - dragStartY);
+
+        if (totalDist > 7) dragMoved = true;
+
+        if (Math.abs(dx) > 5) {
+          const dirX = Math.sign(dx);
+          if (lastDirX !== 0 && dirX !== lastDirX && speed > 0.45) {
+            reversals++;
+          }
+          lastDirX = dirX;
+        }
+
+        if (reversals >= 2 && speed > 0.42) {
+          char.isPetting = true;
+          char.state = 'pet';
+          char.stateTimer = 0.6;
+          char.petParticleTimer++;
+          if (char.petParticleTimer % 8 === 0) {
+            audio.playSquish();
+            addAffection(2.2);
+            addSquishImpulse(0.14, -0.12);
+            spawnParticle(
+              e.clientX + (Math.random() - 0.5) * 26,
+              e.clientY - 12 + (Math.random() - 0.5) * 18,
+              Math.random() < 0.5 ? '♡' : 'round-heart',
+              '#ff8aa8'
+            );
+            showMood('なでなで〜', 1.0);
+          }
+        } else if (!char.isPetting && dragMoved) {
+          const w = Math.max(240, safeNum(window.innerWidth, 360));
+          const h = Math.max(320, safeNum(window.innerHeight, 640));
+          char.x = Math.max(-20, Math.min(w + 20, e.clientX));
+          char.y = Math.max(60, Math.min(h - 10, e.clientY + 56 * settings.scale));
+          char.vy = 0;
+        }
+
+        lastPtrX = e.clientX;
+        lastPtrY = e.clientY;
+        lastPtrTime = now;
+      });
+
+      function endPointer(e) {
+        if (!activePointers.has(e.pointerId)) return;
+        activePointers.delete(e.pointerId);
+
+        if (char.isDragging && activePointers.size === 0) {
+          const wasPet = char.isPetting;
+          const wasMoved = dragMoved;
+          char.isDragging = false;
+          char.isPetting = false;
+          reversals = 0;
+          lastDirX = 0;
+
+          char.x = clampX(char.x);
+          char.y = clampY(char.y);
+
+          if (!wasMoved && !wasPet) {
+            const now = performance.now();
+            if (now - lastTapTime < 280) {
+              triggerRoll(true);
+              lastTapTime = 0;
+            } else {
+              triggerSquish(true);
+              lastTapTime = now;
+            }
+          } else if (wasMoved && !wasPet) {
+            const floorY = getFloorY();
+            if (char.y < floorY - 4) {
+              char.vy = 120;
+            } else {
+              audio.playLandSound();
+              addSquishImpulse(0.22, -0.22);
+            }
+          }
+          try { stage.releasePointerCapture(e.pointerId); } catch (err) {}
+        }
+      }
+
+      stage.addEventListener('pointerup', endPointer);
+      stage.addEventListener('pointercancel', endPointer);
+
+      stage.addEventListener('wheel', (e) => {
+        if (e.target.closest('.modal-backdrop')) return;
+        e.preventDefault();
+        const delta = e.deltaY < 0 ? 0.08 : -0.08;
+        settings.scale = Math.max(0.45, Math.min(2.2, Math.round((settings.scale + delta) * 100) / 100));
+        syncSettingsUI();
+        saveSettings();
+      }, { passive: false });
+
+      let lastFrame = performance.now();
+      let walkNoteTimer = 0;
+
+      function loop(now) {
+        const dt = Math.min(0.05, Math.max(0.001, (now - lastFrame) / 1000));
+        lastFrame = now;
+        char.animTime += dt;
+
+        const floorY = getFloorY();
+
+        if (!char.isDragging) {
+          char.stateTimer -= dt;
+
+          if (char.state === 'roll') {
+            char.y = floorY;
+            char.vy = 0;
+          } else if (char.y < floorY) {
+            char.vy += 1200 * dt;
+            char.y += char.vy * dt;
+            if (char.y >= floorY) {
+              char.y = floorY;
+              if (char.vy > 100) {
+                audio.playLandSound();
+                addSquishImpulse(0.28, -0.28);
+              }
+              char.vy = 0;
+            }
+          } else {
+            char.y = floorY;
+            char.vy = 0;
+          }
+
+          if (char.state === 'walk') {
+            char.x += char.vx * dt;
+            walkNoteTimer += dt;
+            if (walkNoteTimer > 1.35) {
+              walkNoteTimer = 0;
+              spawnParticle(char.x + (Math.random() - 0.5) * 28, char.y - 122 * settings.scale, '♪', '#82ccb2');
+            }
+            const clamped = clampX(char.x);
+            if (clamped !== char.x) {
+              char.x = clamped;
+              char.facing *= -1;
+              char.vx = char.facing * (48 + Math.random() * 28);
+            }
+          } else if (char.state === 'roll') {
+            const rollSpeed = 122;
+            char.x += char.rollDir * rollSpeed * dt;
+            char.rollAngle += char.rollDir * 360 * dt;
+            const clamped = clampX(char.x);
+            if (clamped !== char.x) {
+              char.x = clamped;
+              char.rollDir *= -1;
+              char.facing = char.rollDir;
+            }
+          } else if (char.state === 'sleep') {
+            if (Math.random() < dt * 0.75) {
+              spawnParticle(char.x + 18, char.y - 98 * settings.scale, 'Z', '#9da8d4');
+            }
+          }
+
+          if (char.stateTimer <= 0 && !char.isPetting) {
+            chooseNextAutonomousState();
+          }
+
+          char.x = clampX(char.x);
+          char.y = clampY(char.y);
+        }
+
+        const k = 180, damp = 14;
+        char.squishVX += (1 - char.squishX) * k * dt;
+        char.squishVY += (1 - char.squishY) * k * dt;
+        char.squishVX *= Math.exp(-damp * dt);
+        char.squishVY *= Math.exp(-damp * dt);
+        char.squishX = Math.max(0.6, Math.min(1.5, safeNum(char.squishX + char.squishVX * dt, 1)));
+        char.squishY = Math.max(0.6, Math.min(1.5, safeNum(char.squishY + char.squishVY * dt, 1)));
+
+        let bobY = 0;
+        let tiltDeg = 0;
+        let poseToDraw = 'idle';
+
+        if (char.state === 'walk') {
+          poseToDraw = 'walk';
+          bobY = Math.abs(Math.sin(char.animTime * 8.5)) * -10;
+          tiltDeg = Math.sin(char.animTime * 8.5) * 4;
+        } else if (char.state === 'sleep') {
+          poseToDraw = 'sleep';
+          bobY = Math.sin(char.animTime * 1.8) * 1.5;
+        } else if (char.state === 'roll') {
+          poseToDraw = 'roll';
+          bobY = 0;
+        } else if (char.state === 'squish') {
+          poseToDraw = 'squish';
+        } else if (char.state === 'pet') {
+          poseToDraw = 'pet';
+          bobY = Math.sin(char.animTime * 10) * -3;
+        } else {
+          poseToDraw = 'idle';
+          bobY = Math.sin(char.animTime * 2.4) * -2;
+        }
+
+        renderCharacterPose(poseToDraw);
+
+        const s = Math.max(0.45, Math.min(2.2, safeNum(settings.scale, 1)));
+        const breath = char.state === 'sleep' ? 1 + Math.sin(char.animTime * 2.1) * 0.025 : 1 + Math.sin(char.animTime * 2.8) * 0.015;
+        const rot = char.state === 'roll' ? safeNum(char.rollAngle, 0) : tiltDeg;
+
+        charAnchor.style.transform = `translate3d(${char.x}px, ${char.y + bobY}px, 0)`;
+        charSquish.style.transform = `scale(${s * char.squishX * breath}, ${s * char.squishY * (1 / breath)})`;
+
+        if (char.state === 'roll') {
+          charFlip.style.transformOrigin = '50% 63%';
+          charFlip.style.transform = `rotate(${rot}deg)`;
+        } else {
+          charFlip.style.transformOrigin = '50% 50%';
+          charFlip.style.transform = `scaleX(${char.facing}) rotate(${rot}deg)`;
+        }
+
+        const heightAboveFloor = Math.max(0, floorY - char.y);
+        const shadowScale = Math.max(0.45, 1 - heightAboveFloor / 360) * s;
+        charShadow.style.left = `${char.x}px`;
+        charShadow.style.top = `${floorY + 2}px`;
+        charShadow.style.transform = `translate(-50%, -50%) scale(${shadowScale}, ${Math.max(0.5, shadowScale * 0.9)})`;
+        charShadow.style.opacity = `${Math.max(0.25, 1 - heightAboveFloor / 340)}`;
+
+        if (char.moodTimer > 0) {
+          char.moodTimer -= dt;
+          moodBubble.style.left = `${char.x}px`;
+          moodBubble.style.top = `${char.y + bobY - 156 * s}px`;
+          if (char.moodTimer <= 0) moodBubble.classList.remove('show');
+        }
+
+        requestAnimationFrame(loop);
+      }
+
+      const soundBtn = document.getElementById('btn-sound-toggle');
+      const soundIcon = document.getElementById('sound-icon');
+      const soundLabel = document.getElementById('sound-label');
+      const sliderScale = document.getElementById('slider-scale');
+      const valScale = document.getElementById('val-scale');
+      const sliderBgm = document.getElementById('slider-bgm');
+      const valBgm = document.getElementById('val-bgm');
+      const sliderSfx = document.getElementById('slider-sfx');
+      const valSfx = document.getElementById('val-sfx');
+      const toggleBgm = document.getElementById('toggle-bgm');
+      const toggleSfx = document.getElementById('toggle-sfx');
+      const toggleDark = document.getElementById('toggle-dark');
+      const toggleMood = document.getElementById('toggle-mood');
+      const appToast = document.getElementById('app-toast');
+      const poseGrid = document.getElementById('pose-grid');
+      const hiddenFileInput = document.getElementById('hidden-file-input');
+
+      let toastTimer = null;
+      function showToast(msg) {
+        appToast.textContent = msg;
+        appToast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => appToast.classList.remove('show'), 2200);
+      }
+
+      function updateSoundPill() {
+        const anyOn = audio.unlocked && (settings.bgmOn || settings.sfxOn);
+        soundIcon.textContent = anyOn ? '🔊' : '🔇';
+        soundLabel.textContent = anyOn ? '音 ON' : '音 OFF';
+        soundBtn.classList.toggle('sound-on', anyOn);
+      }
+
+      function applyThemeAndMode() {
+        stage.setAttribute('data-theme', settings.theme);
+        const isDarkRoom = DARK_ROOMS.has(settings.theme);
+        stage.classList.toggle('is-dark-room', isDarkRoom);
+        document.body.classList.toggle('dark-mode', settings.darkMode || isDarkRoom);
+        document.querySelectorAll('[data-theme-pick]').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.themePick === settings.theme);
+        });
+      }
+
+      function syncSettingsUI() {
+        sliderScale.value = settings.scale;
+        valScale.textContent = `${settings.scale.toFixed(2)}×`;
+        sliderBgm.value = settings.bgmVol;
+        valBgm.textContent = `${Math.round(settings.bgmVol * 100)}%`;
+        sliderSfx.value = settings.sfxVol;
+        valSfx.textContent = `${Math.round(settings.sfxVol * 100)}%`;
+
+        toggleBgm.textContent = settings.bgmOn ? 'ON' : 'OFF';
+        toggleBgm.classList.toggle('on', settings.bgmOn);
+        toggleSfx.textContent = settings.sfxOn ? 'ON' : 'OFF';
+        toggleSfx.classList.toggle('on', settings.sfxOn);
+        toggleDark.textContent = settings.darkMode ? 'ON' : 'OFF';
+        toggleDark.classList.toggle('on', settings.darkMode);
+        toggleMood.textContent = settings.showMood ? 'ON' : 'OFF';
+        toggleMood.classList.toggle('on', settings.showMood);
+
+        applyThemeAndMode();
+        updateSoundPill();
+        audio.applyVolumes();
+        audio.syncBgmLoop();
+      }
+
+      function renderPoseGrid() {
+        poseGrid.innerHTML = '';
+        POSES.forEach((p) => {
+          const hasCustom = Boolean(customSprites[p.key]);
+          const card = document.createElement('div');
+          card.className = `pose-card${hasCustom ? ' has-custom' : ''}`;
+
+          const preview = document.createElement('div');
+          preview.className = 'pose-preview';
+          if (hasCustom) {
+            const img = document.createElement('img');
+            img.src = customSprites[p.key];
+            img.alt = p.label;
+            img.onerror = () => {
+              preview.innerHTML = buildDefaultSVG(p.key);
+            };
+            preview.appendChild(img);
+          } else {
+            preview.innerHTML = buildDefaultSVG(p.key);
+          }
+
+          const badge = document.createElement('span');
+          badge.className = 'pose-badge';
+          badge.textContent = hasCustom ? 'カスタム' : '標準';
+          preview.appendChild(badge);
+
+          const name = document.createElement('div');
+          name.className = 'pose-name';
+          name.textContent = `${p.emoji} ${p.label}`;
+
+          const actions = document.createElement('div');
+          actions.className = 'pose-actions';
+
+          const upBtn = document.createElement('button');
+          upBtn.type = 'button';
+          upBtn.className = 'mini-btn upload';
+          upBtn.textContent = hasCustom ? '変更' : 'えらぶ';
+          upBtn.addEventListener('click', () => {
+            pendingUploadPose = p.key;
+            hiddenFileInput.value = '';
+            hiddenFileInput.click();
+          });
+          actions.appendChild(upBtn);
+
+          if (hasCustom) {
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'mini-btn clear';
+            delBtn.textContent = '×';
+            delBtn.addEventListener('click', async () => {
+              customSprites[p.key] = null;
+              await saveSpriteToDB(p.key, null);
+              currentDisplayedSrc = null;
+              renderPoseGrid();
+              renderCharacterPose(currentDisplayedPose || 'idle');
+              showToast(`「${p.label}」を標準に戻しました`);
+            });
+            actions.appendChild(delBtn);
+          }
+
+          card.appendChild(preview);
+          card.appendChild(name);
+          card.appendChild(actions);
+          poseGrid.appendChild(card);
+        });
+      }
+
+      let pendingUploadPose = 'idle';
+      hiddenFileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = async () => {
+          const dataUrl = reader.result;
+          if (typeof dataUrl !== 'string') return;
+          customSprites[pendingUploadPose] = dataUrl;
+          await saveSpriteToDB(pendingUploadPose, dataUrl);
+          currentDisplayedSrc = null;
+          renderPoseGrid();
+          renderCharacterPose(currentDisplayedPose || 'idle');
+          showToast('イラストを保存しました！');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      function openModal(id) {
+        document.getElementById(id).classList.add('open');
+      }
+      function closeModal(id) {
+        document.getElementById(id).classList.remove('open');
+      }
+
+      document.getElementById('btn-open-upload').addEventListener('click', () => {
+        audio.ensure();
+        renderPoseGrid();
+        openModal('modal-upload');
+      });
+
+      document.getElementById('btn-open-settings').addEventListener('click', () => {
+        audio.ensure();
+        syncSettingsUI();
+        openModal('modal-settings');
+      });
+
+      document.querySelectorAll('[data-close]').forEach((btn) => {
+        btn.addEventListener('click', () => closeModal(btn.dataset.close));
+      });
+
+      document.querySelectorAll('.modal-backdrop').forEach((bd) => {
+        bd.addEventListener('click', (e) => {
+          if (e.target === bd) bd.classList.remove('open');
+        });
+      });
+
+      document.getElementById('btn-act-roll').addEventListener('click', () => {
+        audio.ensure();
+        hideHintSoon();
+        triggerRoll(true);
+      });
+      document.getElementById('btn-act-sleep').addEventListener('click', () => {
+        audio.ensure();
+        hideHintSoon();
+        triggerSleep(true);
+      });
+      document.getElementById('btn-act-squish').addEventListener('click', () => {
+        audio.ensure();
+        hideHintSoon();
+        triggerSquish(true);
+      });
+
+      soundBtn.addEventListener('click', () => {
+        if (!audio.unlocked) {
+          settings.bgmOn = true;
+          settings.sfxOn = true;
+          audio.ensure();
+        } else {
+          const next = !(settings.bgmOn || settings.sfxOn);
+          settings.bgmOn = next;
+          settings.sfxOn = next;
+        }
+        saveSettings();
+        syncSettingsUI();
+      });
+
+      sliderScale.addEventListener('input', () => {
+        settings.scale = Number(sliderScale.value);
+        valScale.textContent = `${settings.scale.toFixed(2)}×`;
+        saveSettings();
+      });
+
+      sliderBgm.addEventListener('input', () => {
+        settings.bgmVol = Number(sliderBgm.value);
+        valBgm.textContent = `${Math.round(settings.bgmVol * 100)}%`;
+        audio.applyVolumes();
+        saveSettings();
+      });
+
+      sliderSfx.addEventListener('input', () => {
+        settings.sfxVol = Number(sliderSfx.value);
+        valSfx.textContent = `${Math.round(settings.sfxVol * 100)}%`;
+        audio.applyVolumes();
+        saveSettings();
+      });
+
+      toggleBgm.addEventListener('click', () => {
+        audio.ensure();
+        settings.bgmOn = !settings.bgmOn;
+        saveSettings();
+        syncSettingsUI();
+      });
+
+      toggleSfx.addEventListener('click', () => {
+        audio.ensure();
+        settings.sfxOn = !settings.sfxOn;
+        saveSettings();
+        syncSettingsUI();
+      });
+
+      toggleDark.addEventListener('click', () => {
+        settings.darkMode = !settings.darkMode;
+        saveSettings();
+        syncSettingsUI();
+      });
+
+      toggleMood.addEventListener('click', () => {
+        settings.showMood = !settings.showMood;
+        if (!settings.showMood) moodBubble.classList.remove('show');
+        saveSettings();
+        syncSettingsUI();
+      });
+
+      document.querySelectorAll('[data-theme-pick]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          settings.theme = btn.dataset.themePick;
+          if (DARK_ROOMS.has(settings.theme)) {
+            settings.darkMode = true;
+          }
+          saveSettings();
+          syncSettingsUI();
+        });
+      });
+
+      document.getElementById('btn-reset-character').addEventListener('click', async () => {
+        for (const p of POSES) {
+          customSprites[p.key] = null;
+          await saveSpriteToDB(p.key, null);
+        }
+        currentDisplayedSrc = null;
+        renderPoseGrid();
+        renderCharacterPose('idle');
+        showToast('デフォルトのキャラクターに戻しました');
+      });
+
+      const dustLayer = document.getElementById('dust-layer');
+      for (let i = 0; i < 14; i++) {
+        const m = document.createElement('div');
+        m.className = 'dust-mote';
+        const size = 3 + Math.random() * 5;
+        m.style.width = `${size}px`;
+        m.style.height = `${size}px`;
+        m.style.left = `${Math.random() * 100}%`;
+        m.style.top = `${Math.random() * 72}%`;
+        m.style.setProperty('--dur', `${8 + Math.random() * 8}s`);
+        m.style.setProperty('--delay', `${-Math.random() * 10}s`);
+        dustLayer.appendChild(m);
+      }
+
+      window.addEventListener('resize', () => {
+        char.x = clampX(char.x);
+        if (!char.isDragging) char.y = getFloorY();
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (!audio.ctx) return;
+        if (document.visibilityState === 'visible') {
+          if (audio.ctx.state === 'suspended' && settings.bgmOn) {
+            audio.ctx.resume().catch(() => {});
+          }
+          audio.nextNoteTime = audio.ctx.currentTime + 0.05;
+        }
+      });
+
+      function updateWallClock() {
+        const timeEl = document.getElementById('wall-clock-time');
+        const dateEl = document.getElementById('wall-clock-date');
+        if (!timeEl || !dateEl) return;
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        const mo = String(now.getMonth() + 1).padStart(2, '0');
+        const dd = String(now.getDate()).padStart(2, '0');
+        const days = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+        timeEl.innerHTML = `${hh}<span class="wall-clock-colon">:</span>${mm}`;
+        dateEl.textContent = `${mo}/${dd} ${days[now.getDay()]}`;
+      }
+
+      async function init() {
+        updateWallClock();
+        setInterval(updateWallClock, 10000);
+        loadSettings();
+        syncSettingsUI();
+        char.x = clampX(safeNum(window.innerWidth, 360) * 0.5);
+        char.y = clampY(getFloorY());
+        renderCharacterPose('idle');
+        requestAnimationFrame(loop);
+
+        await loadAllSpritesFromDB();
+        renderCharacterPose(currentDisplayedPose || 'idle');
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
