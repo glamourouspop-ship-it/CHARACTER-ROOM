@@ -11,6 +11,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
   <style>
+  /* 読み込みが終わるまで画面全体を一瞬だけ隠してチラつきを防ぐ */
+  body { opacity: 0; transition: opacity 0.25s ease; }
+  body.ready { opacity: 1; }
+</style>
+<script>
+  window.addEventListener('load', () => {
+    setTimeout(() => document.body.classList.add('ready'), 120);
+  });
+</script>
+  <style>
     :root {
       --font-round: 'Zen Maru Gothic', 'M PLUS Rounded 1c', ui-rounded, 'Hiragino Maru Gothic ProN', system-ui, sans-serif;
       --floor-y-pct: 77%;
